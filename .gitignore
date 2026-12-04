@@ -1,0 +1,8 @@
+# Allow-list: only the website itself goes into this repo.
+*
+!.gitignore
+!.nojekyll
+!index.html
+!CNAME
+!assets/
+!assets/**
