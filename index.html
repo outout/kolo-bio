@@ -37,19 +37,17 @@ body.loading{overflow:hidden}
 
 /* ---------- Header ---------- */
 header{position:absolute;top:0;left:0;right:0;z-index:3;border-bottom:1px solid rgba(255,255,255,.06)}
-header nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px}
-header img{height:44px;width:auto;display:block}
-header .btn{min-height:44px;padding:0 20px;font-size:15px;background:transparent;color:#EAF0FF;border:1px solid rgba(143,216,242,.45)}
+header nav{display:flex;align-items:center;justify-content:flex-start;gap:24px;padding-top:30px;padding-bottom:30px}
+header img{height:72px;width:auto;display:block}
 
 /* ---------- Hero ---------- */
 #top{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 55% 70% at 72% 50%,rgba(75,59,209,.16),rgba(7,11,26,0) 70%),#070B1A}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:132px;padding-bottom:96px;width:100%}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:168px;padding-bottom:96px;width:100%}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
 h1{margin:0;font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(40px,4.4vw,64px);line-height:1.04;letter-spacing:-.025em;color:#F3F6FF}
 h1 span{white-space:nowrap;background:linear-gradient(90deg,#4FC9EC 0%,#2277D9 32%,#7033E7 64%,#E040FB 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .lede{margin:0;max-width:26em;font-size:19px;line-height:1.55;color:#C4CEE6}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .checks{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#A9B5D3}
 .checks li{display:flex;align-items:center;gap:8px}
 .loop-wrap{min-width:0;margin-right:-24px;position:relative}
@@ -116,7 +114,9 @@ textarea.kolo-input{resize:vertical}
 @keyframes koloPop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr;padding-top:112px}
+  .hero-grid{grid-template-columns:1fr;padding-top:140px}
+  header nav{padding-top:22px;padding-bottom:22px}
+  header img{height:56px}
   .loop-wrap{margin-right:0;max-width:560px;width:100%;justify-self:center}
 }
 @media (max-width:560px){.wrap{padding:0 22px}#contact{padding-left:22px;padding-right:22px}.card{padding:28px 22px}}
@@ -155,7 +155,6 @@ textarea.kolo-input{resize:vertical}
 <header>
 <nav class="wrap" aria-label="Main">
 <a href="#top" aria-label="Kolo home"><img src="assets/kolo-logo.png" alt="Kolo, bedside cell engineering"></a>
-<button type="button" class="btn" data-open-contact>Contact us</button>
 </nav>
 </header>
 
@@ -166,10 +165,6 @@ textarea.kolo-input{resize:vertical}
 <div class="hero-copy">
 <h1>CAR-T&nbsp;as a<br><span>hospital procedure</span></h1>
 <p class="lede">Kolo moves cell engineering from the factory to the bedside: an automated, closed-loop system that collects, engineers, and returns a patient’s own cells in a single hospital visit.</p>
-<div class="ctas">
-<button type="button" class="btn" data-open-contact>Connect</button>
-<a href="#contact" class="btn ghost">Our goal</a>
-</div>
 <ul class="checks">
 <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#4FC9EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Same visit, completed in hours, not weeks</li>
 <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#4FC9EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>No wait, no cold chain, no GMP bottlenecks</li>
