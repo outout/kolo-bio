@@ -30,13 +30,6 @@ a{color:#8FD8F2;text-decoration:none}a:hover{color:#FFFFFF}
 .btn.ghost:hover{color:#FFFFFF}
 .btn:focus-visible,.kolo-input:focus-visible{outline:2px solid #8FD8F2;outline-offset:2px}
 
-/* ---------- Loader: the four-hour dial ---------- */
-#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#070B1A;animation:loaderOut 600ms ease 2.3s forwards}
-#loader svg{width:min(420px,78vw);height:auto;display:block}
-.dial-arc{stroke-dasharray:1257;stroke-dashoffset:1257;animation:dialFill 2s cubic-bezier(.45,0,.2,1) 150ms forwards}
-@keyframes dialFill{to{stroke-dashoffset:0}}
-@keyframes loaderOut{to{opacity:0;visibility:hidden}}
-body.loading{overflow:hidden}
 
 /* ---------- Header ---------- */
 header{position:absolute;top:0;left:0;right:0;z-index:3;background:rgba(3,5,14,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
@@ -131,7 +124,6 @@ textarea.kolo-input{resize:vertical}
 }
 @media (max-width:560px){.wrap{padding-left:22px;padding-right:22px}#contact{padding-left:22px;padding-right:22px}.card{padding:28px 22px}}
 @media (prefers-reduced-motion:reduce){
-  #loader{display:none}
   .kolo-anim *,.kolo-flow{animation:none !important}
   .modal,.card{animation:none}
   html{scroll-behavior:auto}
@@ -146,29 +138,7 @@ textarea.kolo-input{resize:vertical}
 @media (prefers-reduced-motion:reduce){.kolo-adv{animation:none}#how [data-dyn]{transition:none !important}}
 </style>
 </head>
-<body class="loading">
-
-<div id="loader" aria-hidden="true">
-<svg viewBox="-40 -40 640 640" role="presentation">
-<defs><linearGradient id="kgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FC9EC"/><stop offset="0.45" stop-color="#2277D9"/><stop offset="0.75" stop-color="#7033E7"/><stop offset="1" stop-color="#C168F0"/></linearGradient>
-<radialGradient id="dialGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4B3BD1" stop-opacity="0.22"/><stop offset="1" stop-color="#4B3BD1" stop-opacity="0"/></radialGradient></defs>
-<circle cx="280" cy="280" r="268" fill="url(#dialGlow)"/>
-<circle cx="280" cy="280" r="268" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.5"/>
-<circle cx="280" cy="280" r="200" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="16"/>
-<circle class="dial-arc" cx="280" cy="280" r="200" fill="none" stroke="url(#kgB)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 280 280)"/>
-<path d="M280.0 58.0L280.0 40.0 M366.5 71.2L369.5 63.8 M439.8 120.2L445.5 114.5 M488.8 193.5L496.2 190.5 M502.0 280.0L520.0 280.0 M488.8 366.5L496.2 369.5 M439.8 439.8L445.5 445.5 M366.5 488.8L369.5 496.2 M280.0 502.0L280.0 520.0 M193.5 488.8L190.5 496.2 M120.2 439.8L114.5 445.5 M71.2 366.5L63.8 369.5 M58.0 280.0L40.0 280.0 M71.2 193.5L63.8 190.5 M120.2 120.2L114.5 114.5 M193.5 71.2L190.5 63.8" stroke="#56628A" stroke-width="2" stroke-linecap="round"/>
-<g font-family="IBM Plex Mono, monospace" font-size="14" fill="#8E9ABC">
-<text x="280" y="-6" text-anchor="middle">0 / 4h</text><text x="546" y="285">1h</text><text x="280" y="574" text-anchor="middle">2h</text><text x="14" y="285" text-anchor="end">3h</text>
-</g>
-<text x="280" y="292" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="700" font-size="120" letter-spacing="-4" fill="#F3F6FF">~4h</text>
-<text x="280" y="340" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="14" letter-spacing="2.5" fill="#8E9ABC">VEIN TO VEIN · ONE VISIT</text>
-<g font-family="Inter, sans-serif" font-size="14" fill="#B4C0DD">
-<circle cx="176" cy="380" r="5" fill="#4FC9EC"/><text x="186" y="385">Collect</text>
-<circle cx="248" cy="380" r="5" fill="#7033E7"/><text x="258" y="385">Engineer</text>
-<circle cx="328" cy="380" r="5" fill="#C168F0"/><text x="338" y="385">Return</text>
-</g>
-</svg>
-</div>
+<body>
 
 <header>
 <nav class="wrap" aria-label="Main">
@@ -301,11 +271,9 @@ textarea.kolo-input{resize:vertical}
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var loop = document.getElementById('loop');
   function start(){
-    document.body.classList.remove('loading');
     if (!reduce && loop) loop.classList.add('kolo-anim');
   }
-  // The loader's own CSS fades it out at 2.3s; start the hero loop as it goes.
-  setTimeout(start, reduce ? 0 : 2500);
+  start();
 
   var modal = document.getElementById('contact-modal');
   var form = document.getElementById('contact-form');
